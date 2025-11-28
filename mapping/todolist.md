@@ -1,12 +1,23 @@
-# Mapping Module To-Do List
+# Mapping Source File To-Do List
 
-| 模块名称 (Module Name) | 优先级 (Priority) | 属性数量 (Count) | 状态 (Status) | 备注 (Remarks) |
-| :--- | :--- | :--- | :--- | :--- |
-| 段落属性 (Paragraph Attributes) | High | ~15 | [待开始] | 包含对齐、缩进、间距、边框等 |
-| 字符属性 (Character Attributes) | High | ~15 | [待开始] | 包含字体、字号、加粗、颜色等 |
-| 节属性 (Section Attributes) | Medium | ~10 | [待开始] | 包含页面大小、页边距、分栏等 |
-| 表格属性 (Table Attributes) | Medium | ~10 | [待开始] | 包含表格边框、单元格边距等 |
-| 样式属性 (Style Attributes) | Low | ~10 | [待开始] | 包含样式继承、名称、类型等 |
+此清单基于项目源代码结构 (`OdfFile/Reader/Converter` 和 `OdfFile/Writer/Converter`) 整理。
 
-## 更新日志 (Change Log)
-- 2024-05-22 - 初始化模块清单，基于 `59708.docx` 和 `file.docx` 分析结果。
+## Reader (ODF -> OOXML)
+| 源文件 (Source File) | 对应功能 (Functionality) | 状态 (Status) | 备注 (Remarks) |
+| :--- | :--- | :--- | :--- |
+| `docx_conversion_context.cpp` | 文档结构、分栏、大纲 | [已完成] | 核心属性委托给 style 类处理 |
+| `docx_table_context.cpp` | 表格结构与属性 | [已完成] | 重点处理合并逻辑 |
+| `docx_drawing.cpp` | 绘图、图片、形状 | [待开始] | |
+| `ConvertOO2OOX.cpp` | 文档级结构、分发逻辑 | [待开始] | |
+
+## Writer (OOXML -> ODF)
+| 源文件 (Source File) | 对应功能 (Functionality) | 状态 (Status) | 备注 (Remarks) |
+| :--- | :--- | :--- | :--- |
+| `DocxConverter.cpp` | 核心文档结构、段落、文本 | [待开始] | |
+| `XlsxConverter.cpp` | 电子表格结构 | [待开始] | |
+| `PptxConverter.cpp` | 演示文稿结构 | [待开始] | |
+
+## 更新日志
+- 2024-05-22 - 重置任务清单，基于源代码分析。
+- 2024-05-22 - 完成 `docx_conversion_context.cpp` 分析。
+- 2024-05-22 - 完成 `docx_table_context.cpp` 分析。

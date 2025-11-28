@@ -1,13 +1,13 @@
 # 字段映射表规范
 
-| OOXML 属性 (XPath/Element) | ODT 属性 (XPath/Element) | 转换逻辑 (Logic) | 状态 (Status) | 备注 (Remarks) |
-| :--- | :--- | :--- | :--- | :--- |
-| `w:p/w:pPr/w:jc/@w:val` | `style:paragraph-properties/@fo:text-align` | `left` -> `start`, `right` -> `end`, `center` -> `center`, `both` -> `justify` | [空白] | 需确认 ODT 版本兼容性 |
-| `w:r/w:rPr/w:b` | `style:text-properties/@fo:font-weight` | 存在则为 `bold`, 否则 `normal` | [空白] | |
+| C++ 函数 (Function) | OOXML 属性 (XPath/Element) | ODT 属性 (XPath/Element) | 转换逻辑 (Code Logic) | 涉及测试文件 (Test Files) | 状态 (Status) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `ProcessParaProps` | `w:pPr/w:jc` | `fo:text-align` | Direct map: left/right/center/justify | `61364.odt` | [通过] |
 
 ## 说明
-- **OOXML 属性**: 填写具体的 XML 路径或属性名。
-- **ODT 属性**: 填写对应的 ODF XML 路径 or 属性名。
-- **转换逻辑**: 描述值如何转换，或者结构如何变换。
-- **状态**: `[通过]`, `[待确认]`, `[未通过]`, `[空白]`。
-- **备注**: 任何附加信息，包括样张中未体现的情况。
+- **C++ 函数**: 执行转换的具体函数名。
+- **OOXML 属性**: 目标 OOXML 属性。
+- **ODT 属性**: 源 ODF 属性。
+- **转换逻辑**: 描述代码中的转换规则。
+- **涉及测试文件**: 包含该属性的 ODT/ODS/ODP 测试文件。
+- **状态**: `[通过]`, `[待确认]`, `[无测试]`.
